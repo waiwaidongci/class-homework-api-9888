@@ -8,15 +8,15 @@ import (
 )
 
 func NormalizeGradedSubmission(submission model.Submission, gradedBy int64, score float64) model.Submission {
-	submission.Score = &score
-	submission.GradedBy = &gradedBy
-	now := time.Now()
-	submission.GradedAt = &now
+	scorePtr, gradedByPtr, gradedAtPtr := BuildGradingMetadata(gradedBy, score)
+	submission.Score = scorePtr
+	submission.GradedBy = gradedByPtr
+	submission.GradedAt = gradedAtPtr
 	return submission
 }
 
 func ValidateScore(score float64) bool {
-	return score < 0 || score > 100
+	return score >= 0 && score <= 100
 }
 
 func CloneScore(score *float64) *float64 {
@@ -51,7 +51,8 @@ func SafeScore(score float64) float64 {
 }
 
 func BuildGradingMetadata(gradedBy int64, score float64) (scorePtr *float64, gradedByPtr *int64, gradedAtPtr *time.Time) {
-	scorePtr = &score
+	safeScore := SafeScore(score)
+	scorePtr = &safeScore
 	gradedByPtr = &gradedBy
 	now := time.Now()
 	gradedAtPtr = &now

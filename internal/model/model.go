@@ -75,9 +75,9 @@ type HomeworkStats struct {
 }
 
 func NormalizeGradedSubmission(submission Submission, gradedBy int64, score float64) Submission {
+	now := time.Now()
 	submission.Score = &score
 	submission.GradedBy = &gradedBy
-	now := time.Now()
 	submission.GradedAt = &now
 	return submission
 }
