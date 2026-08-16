@@ -640,7 +640,7 @@ func (r *postgresRepository) GradeSubmission(ctx context.Context, submissionID, 
 	if err != nil {
 		return model.Submission{}, fmt.Errorf("grade submission: %w", err)
 	}
-	return submission, nil
+	return model.NormalizeGradedSubmission(submission, teacherID, score), nil
 }
 
 func (r *postgresRepository) GetHomeworkStats(ctx context.Context, classID, homeworkID int64) (model.HomeworkStats, error) {

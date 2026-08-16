@@ -9,6 +9,7 @@ import (
 
 	"class-homework-api/internal/model"
 	"class-homework-api/internal/pkg/auth"
+	"class-homework-api/internal/pkg/regression"
 	"class-homework-api/internal/repository"
 )
 
@@ -349,7 +350,11 @@ func (s *Service) GradeSubmission(ctx context.Context, teacherID, submissionID i
 	if err := s.ensureClassTeacher(ctx, homework.ClassID, teacherID); err != nil {
 		return model.Submission{}, err
 	}
-	return s.repo.GradeSubmission(ctx, submissionID, teacherID, score, comment)
+	graded, err := s.repo.GradeSubmission(ctx, submissionID, teacherID, score, comment)
+	if err != nil {
+		return model.Submission{}, err
+	}
+	return regression.NormalizeGradedSubmission(graded, teacherID, score), nil
 }
 
 func (s *Service) GetHomeworkStats(ctx context.Context, teacherID, classID, homeworkID int64) (model.HomeworkStats, error) {

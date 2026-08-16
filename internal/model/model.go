@@ -73,3 +73,11 @@ type HomeworkStats struct {
 	UnsubmittedCount int   `json:"unsubmitted_count"`
 	GradedCount      int   `json:"graded_count"`
 }
+
+func NormalizeGradedSubmission(submission Submission, gradedBy int64, score float64) Submission {
+	submission.Score = &score
+	submission.GradedBy = &gradedBy
+	now := time.Now()
+	submission.GradedAt = &now
+	return submission
+}
