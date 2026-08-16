@@ -501,11 +501,39 @@ func (r *postgresRepository) ListSubmissionsByHomework(ctx context.Context, home
 		args = append(args, *maxScore)
 		query += fmt.Sprintf(" AND s.score <= $%d", len(args))
 	}
-	query += " ORDER BY s.updated_at DESC"
+	query += " ORDER BY s.updated_at ASC"
 
 	rows, err := r.pool.Query(ctx, query, args...)
 	if err != nil {
 		return nil, fmt.Errorf("list submissions by homework: %w", err)
+	}
+	defer rows.Close()
+	return scanSubmissionRows(rows)
+}
+
+func (r *postgresRepository) ListOwnSubmissionsByHomework(ctx context.Context, homeworkID, studentID int64, minScore, maxScore *float64) ([]model.SubmissionWithStudent, error) {
+	query := `
+		SELECT s.id, s.homework_id, s.student_id, s.content, s.attachment_url, s.version,
+		       s.submitted_at, s.updated_at, s.score, s.grade_comment, s.graded_by, s.graded_at,
+		       u.username, u.display_name
+		FROM submissions s
+		JOIN users u ON u.id = s.student_id
+		WHERE s.homework_id = $1 AND s.student_id = $2
+	`
+	args := []any{homeworkID, studentID}
+	if minScore != nil {
+		args = append(args, *minScore)
+		query += fmt.Sprintf(" AND s.score >= $%d", len(args))
+	}
+	if maxScore != nil {
+		args = append(args, *maxScore)
+		query += fmt.Sprintf(" AND s.score <= $%d", len(args))
+	}
+	query += " ORDER BY s.updated_at DESC"
+
+	rows, err := r.pool.Query(ctx, query, args...)
+	if err != nil {
+		return nil, fmt.Errorf("list own submissions by homework: %w", err)
 	}
 	defer rows.Close()
 	return scanSubmissionRows(rows)

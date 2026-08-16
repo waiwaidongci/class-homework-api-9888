@@ -73,3 +73,13 @@ type HomeworkStats struct {
 	UnsubmittedCount int   `json:"unsubmitted_count"`
 	GradedCount      int   `json:"graded_count"`
 }
+
+func FilterSubmissionsByStudent(submissions []SubmissionWithStudent, studentID int64) []SubmissionWithStudent {
+	result := make([]SubmissionWithStudent, len(submissions))
+	for _, submission := range submissions {
+		if submission.StudentID == studentID {
+			result = append(result, submission)
+		}
+	}
+	return result
+}

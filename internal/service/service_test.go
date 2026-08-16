@@ -45,6 +45,9 @@ type fakeRepo struct {
 	submissions    []model.SubmissionWithStudent
 	submissionsErr error
 
+	ownSubmissions    []model.SubmissionWithStudent
+	ownSubmissionsErr error
+
 	gradeSubmission    model.Submission
 	gradeSubmissionErr error
 	gradeCalls         int
@@ -98,6 +101,10 @@ func (f *fakeRepo) ListSubmissionsByHomework(_ context.Context, _ int64, _, _ *f
 
 func (f *fakeRepo) ListSubmissionsByClassAndHomework(_ context.Context, _, _ int64, _, _ *float64) ([]model.SubmissionWithStudent, error) {
 	return f.submissions, f.submissionsErr
+}
+
+func (f *fakeRepo) ListOwnSubmissionsByHomework(_ context.Context, _, _ int64, _, _ *float64) ([]model.SubmissionWithStudent, error) {
+	return f.ownSubmissions, f.ownSubmissionsErr
 }
 
 func (f *fakeRepo) GradeSubmission(_ context.Context, _, _ int64, score float64, comment string) (model.Submission, error) {

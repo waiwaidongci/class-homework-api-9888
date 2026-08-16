@@ -31,6 +31,7 @@ type Repository interface {
 	GetSubmissionByID(ctx context.Context, id int64) (model.SubmissionWithStudent, error)
 	GetSubmissionByHomeworkAndStudent(ctx context.Context, homeworkID, studentID int64) (model.Submission, error)
 	ListSubmissionsByHomework(ctx context.Context, homeworkID int64, minScore, maxScore *float64) ([]model.SubmissionWithStudent, error)
+	ListOwnSubmissionsByHomework(ctx context.Context, homeworkID, studentID int64, minScore, maxScore *float64) ([]model.SubmissionWithStudent, error)
 	ListSubmissionsByClassAndHomework(ctx context.Context, classID, homeworkID int64, minScore, maxScore *float64) ([]model.SubmissionWithStudent, error)
 	ListSubmissionHistory(ctx context.Context, submissionID int64) ([]model.SubmissionHistory, error)
 	GradeSubmission(ctx context.Context, submissionID, teacherID int64, score float64, comment string) (model.Submission, error)

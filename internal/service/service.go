@@ -9,6 +9,7 @@ import (
 
 	"class-homework-api/internal/model"
 	"class-homework-api/internal/pkg/auth"
+	"class-homework-api/internal/pkg/regression"
 	"class-homework-api/internal/repository"
 )
 
@@ -299,13 +300,7 @@ func (s *Service) ListSubmissions(ctx context.Context, userID int64, role string
 	if err != nil {
 		return nil, err
 	}
-	own := make([]model.SubmissionWithStudent, 0)
-	for _, submission := range submissions {
-		if submission.StudentID == userID {
-			own = append(own, submission)
-		}
-	}
-	return own, nil
+	return regression.FilterSubmissionsByStudent(submissions, userID), nil
 }
 
 func (s *Service) ListSubmissionHistory(ctx context.Context, userID int64, role string, submissionID int64) ([]model.SubmissionHistory, error) {
