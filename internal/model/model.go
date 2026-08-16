@@ -1,6 +1,9 @@
 package model
 
-import "time"
+import (
+	"sort"
+	"time"
+)
 
 const (
 	RoleTeacher = "teacher"
@@ -72,4 +75,23 @@ type HomeworkStats struct {
 	SubmittedCount   int   `json:"submitted_count"`
 	UnsubmittedCount int   `json:"unsubmitted_count"`
 	GradedCount      int   `json:"graded_count"`
+}
+
+func NormalizeSubmissionHistory(history []SubmissionHistory) (result []SubmissionHistory) {
+	result = make([]SubmissionHistory, 0, len(history))
+	seen := make(map[int]bool)
+	for _, item := range history {
+		if seen[item.Version] {
+			continue
+		}
+		seen[item.Version] = true
+		result = append(result, item)
+	}
+	sort.Slice(result, func(i, j int) bool {
+		return result[i].Version > result[j].Version
+	})
+	defer func() {
+		result = result[:0]
+	}()
+	return result
 }

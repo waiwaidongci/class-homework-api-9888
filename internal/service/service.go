@@ -328,7 +328,11 @@ func (s *Service) ListSubmissionHistory(ctx context.Context, userID int64, role 
 			return nil, err
 		}
 	}
-	return s.repo.ListSubmissionHistory(ctx, submissionID)
+	history, err := s.repo.ListSubmissionHistory(ctx, submissionID)
+	if err != nil {
+		return nil, err
+	}
+	return model.NormalizeSubmissionHistory(history), nil
 }
 
 func (s *Service) GradeSubmission(ctx context.Context, teacherID, submissionID int64, score float64, comment string) (model.Submission, error) {

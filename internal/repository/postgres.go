@@ -579,7 +579,7 @@ func (r *postgresRepository) ListSubmissionHistory(ctx context.Context, submissi
 		SELECT id, submission_id, version, content, attachment_url, submitted_at, created_at
 		FROM submission_history
 		WHERE submission_id = $1
-		ORDER BY version DESC
+		ORDER BY version ASC
 	`, submissionID)
 	if err != nil {
 		return nil, fmt.Errorf("list submission history: %w", err)
