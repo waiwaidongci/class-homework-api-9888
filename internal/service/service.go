@@ -9,6 +9,7 @@ import (
 
 	"class-homework-api/internal/model"
 	"class-homework-api/internal/pkg/auth"
+	"class-homework-api/internal/pkg/regression"
 	"class-homework-api/internal/repository"
 )
 
@@ -332,7 +333,7 @@ func (s *Service) ListSubmissionHistory(ctx context.Context, userID int64, role 
 	if err != nil {
 		return nil, err
 	}
-	return model.NormalizeSubmissionHistory(history), nil
+	return regression.NormalizeSubmissionHistory(history), nil
 }
 
 func (s *Service) GradeSubmission(ctx context.Context, teacherID, submissionID int64, score float64, comment string) (model.Submission, error) {

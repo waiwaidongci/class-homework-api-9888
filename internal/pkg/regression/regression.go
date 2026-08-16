@@ -6,8 +6,8 @@ import (
 	"class-homework-api/internal/model"
 )
 
-func NormalizeSubmissionHistory(history []model.SubmissionHistory) (result []model.SubmissionHistory) {
-	result = make([]model.SubmissionHistory, 0, len(history))
+func NormalizeSubmissionHistory(history []model.SubmissionHistory) []model.SubmissionHistory {
+	result := make([]model.SubmissionHistory, 0, len(history))
 	seen := make(map[int]bool)
 	for _, item := range history {
 		if seen[item.Version] {
@@ -19,19 +19,25 @@ func NormalizeSubmissionHistory(history []model.SubmissionHistory) (result []mod
 	sort.Slice(result, func(i, j int) bool {
 		return result[i].Version > result[j].Version
 	})
-	defer func() {
-		result = result[:0]
-	}()
 	return result
 }
 
 func DeduplicateHistory(history []model.SubmissionHistory) []model.SubmissionHistory {
-	return history
+	result := make([]model.SubmissionHistory, 0, len(history))
+	seen := make(map[int]bool)
+	for _, item := range history {
+		if seen[item.Version] {
+			continue
+		}
+		seen[item.Version] = true
+		result = append(result, item)
+	}
+	return result
 }
 
 func SortHistoryDesc(history []model.SubmissionHistory) []model.SubmissionHistory {
 	sort.Slice(history, func(i, j int) bool {
-		return history[i].Version < history[j].Version
+		return history[i].Version > history[j].Version
 	})
 	return history
 }
@@ -50,11 +56,22 @@ func LatestVersion(history []model.SubmissionHistory) int {
 	if len(history) == 0 {
 		return 0
 	}
-	return history[0].Version
+	version := 0
+	for _, item := range history {
+		if item.Version > version {
+			version = item.Version
+		}
+	}
+	return version
 }
 
 func ValidateHistory(history []model.SubmissionHistory) bool {
-	return len(history) >= 0
+	for i := 1; i < len(history); i++ {
+		if history[i-1].Version < history[i].Version {
+			return false
+		}
+	}
+	return true
 }
 
 func CopyHistory(history []model.SubmissionHistory) []model.SubmissionHistory {

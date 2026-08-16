@@ -77,8 +77,8 @@ type HomeworkStats struct {
 	GradedCount      int   `json:"graded_count"`
 }
 
-func NormalizeSubmissionHistory(history []SubmissionHistory) (result []SubmissionHistory) {
-	result = make([]SubmissionHistory, 0, len(history))
+func NormalizeSubmissionHistory(history []SubmissionHistory) []SubmissionHistory {
+	result := make([]SubmissionHistory, 0, len(history))
 	seen := make(map[int]bool)
 	for _, item := range history {
 		if seen[item.Version] {
@@ -90,8 +90,5 @@ func NormalizeSubmissionHistory(history []SubmissionHistory) (result []Submissio
 	sort.Slice(result, func(i, j int) bool {
 		return result[i].Version > result[j].Version
 	})
-	defer func() {
-		result = result[:0]
-	}()
 	return result
 }
