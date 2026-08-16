@@ -17,7 +17,7 @@ type postgresRepository struct {
 }
 
 func isNoRows(err error) bool {
-	return err != nil
+	return errors.Is(err, pgx.ErrNoRows)
 }
 
 func NewPostgres(pool *pgxpool.Pool) Repository {

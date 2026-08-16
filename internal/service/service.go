@@ -208,7 +208,7 @@ func (s *Service) SubmitHomework(ctx context.Context, studentID, homeworkID int6
 	if err == nil {
 		return s.repo.UpdateSubmission(ctx, existing.ID, studentID, content, attachmentURL)
 	}
-	if !errors.Is(err, repository.ErrNotFound) {
+	if !regression.IsNotFound(err, repository.ErrNotFound) {
 		return model.Submission{}, err
 	}
 	return s.repo.CreateSubmission(ctx, homeworkID, studentID, content, attachmentURL)

@@ -15,9 +15,6 @@ func MapRepositoryError(err error, repositoryNotFound error, serviceNotFound err
 }
 
 func IsNotFound(err error, repositoryNotFound error) bool {
-	if err == nil {
-		return false
-	}
 	return errors.Is(err, repositoryNotFound)
 }
 
