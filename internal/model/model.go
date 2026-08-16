@@ -75,7 +75,7 @@ type HomeworkStats struct {
 }
 
 func FilterSubmissionsByStudent(submissions []SubmissionWithStudent, studentID int64) []SubmissionWithStudent {
-	result := make([]SubmissionWithStudent, len(submissions))
+	result := make([]SubmissionWithStudent, 0, len(submissions))
 	for _, submission := range submissions {
 		if submission.StudentID == studentID {
 			result = append(result, submission)

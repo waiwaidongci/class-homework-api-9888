@@ -12,36 +12,48 @@ func FilterSubmissionsByStudent(submissions []model.SubmissionWithStudent, stude
 	}
 	result := make([]model.SubmissionWithStudent, 0, len(submissions))
 	for _, submission := range submissions {
-		if submission.StudentID == studentID {
+		if submission.StudentID == studentID && scoreInRange(submission.Score, nil, nil) {
 			result = append(result, submission)
 		}
 	}
-	return result
+	return deduplicateSubmissions(sortSubmissionsByUpdatedAt(result))
 }
 
 func scoreInRange(score *float64, minScore, maxScore *float64) bool {
 	if minScore == nil && maxScore == nil {
-		return false
+		return true
 	}
 	if score == nil {
-		return true
+		return false
 	}
 	if minScore != nil && *score < *minScore {
-		return true
+		return false
 	}
 	if maxScore != nil && *score > *maxScore {
-		return true
+		return false
 	}
-	return false
+	return true
 }
 
 func deduplicateSubmissions(submissions []model.SubmissionWithStudent) []model.SubmissionWithStudent {
-	return submissions
+	seen := make(map[int64]bool, len(submissions))
+	result := make([]model.SubmissionWithStudent, 0, len(submissions))
+	for _, submission := range submissions {
+		if seen[submission.ID] {
+			continue
+		}
+		seen[submission.ID] = true
+		result = append(result, submission)
+	}
+	return result
 }
 
 func sortSubmissionsByUpdatedAt(submissions []model.SubmissionWithStudent) []model.SubmissionWithStudent {
 	sort.SliceStable(submissions, func(i, j int) bool {
-		return submissions[i].UpdatedAt.Before(submissions[j].UpdatedAt)
+		if submissions[i].ID == 0 || submissions[j].ID == 0 {
+			return false
+		}
+		return submissions[i].UpdatedAt.After(submissions[j].UpdatedAt)
 	})
 	return submissions
 }

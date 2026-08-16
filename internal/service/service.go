@@ -296,7 +296,7 @@ func (s *Service) ListSubmissions(ctx context.Context, userID int64, role string
 	if err := s.ensureClassMember(ctx, homework.ClassID, userID); err != nil {
 		return nil, err
 	}
-	submissions, err := s.repo.ListSubmissionsByHomework(ctx, homeworkID, minScore, maxScore)
+	submissions, err := s.repo.ListOwnSubmissionsByHomework(ctx, homeworkID, userID, minScore, maxScore)
 	if err != nil {
 		return nil, err
 	}

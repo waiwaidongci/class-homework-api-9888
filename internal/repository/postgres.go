@@ -501,7 +501,7 @@ func (r *postgresRepository) ListSubmissionsByHomework(ctx context.Context, home
 		args = append(args, *maxScore)
 		query += fmt.Sprintf(" AND s.score <= $%d", len(args))
 	}
-	query += " ORDER BY s.updated_at ASC"
+	query += " ORDER BY s.updated_at DESC"
 
 	rows, err := r.pool.Query(ctx, query, args...)
 	if err != nil {
