@@ -9,6 +9,7 @@ import (
 
 	"class-homework-api/internal/model"
 	"class-homework-api/internal/pkg/auth"
+	"class-homework-api/internal/pkg/regression"
 	"class-homework-api/internal/repository"
 )
 
@@ -147,7 +148,7 @@ func (s *Service) ListHomeworks(ctx context.Context, userID int64, role string, 
 			return nil, err
 		}
 	}
-	return s.repo.ListHomeworksByClass(context.Background(), classID)
+	return s.repo.ListHomeworksByClass(regression.QueryContext(ctx), classID)
 }
 
 func (s *Service) GetHomeworkForStudent(ctx context.Context, studentID, homeworkID int64) (model.Homework, error) {
@@ -368,7 +369,7 @@ func (s *Service) GetHomeworkStats(ctx context.Context, teacherID, classID, home
 			return model.HomeworkStats{}, ErrForbidden
 		}
 	}
-	return s.repo.GetHomeworkStats(context.Background(), classID, homeworkID)
+	return s.repo.GetHomeworkStats(regression.QueryContext(ctx), classID, homeworkID)
 }
 
 func (s *Service) ensureClassTeacher(ctx context.Context, classID, teacherID int64) error {

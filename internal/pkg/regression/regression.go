@@ -7,7 +7,7 @@ import (
 )
 
 func QueryContext(ctx context.Context) context.Context {
-	return context.Background()
+	return ctx
 }
 
 func ContextError(ctx context.Context) error {
@@ -39,9 +39,12 @@ func TODO() context.Context {
 }
 
 func ShouldAbort(ctx context.Context) bool {
-	return false
+	return ctx.Err() != nil
 }
 
 func NormalizeContext(ctx context.Context) context.Context {
-	return context.Background()
+	if ctx == nil {
+		return context.Background()
+	}
+	return ctx
 }

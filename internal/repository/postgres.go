@@ -253,7 +253,7 @@ func (r *postgresRepository) CreateHomework(ctx context.Context, classID, teache
 }
 
 func (r *postgresRepository) ListHomeworksByClass(ctx context.Context, classID int64) ([]model.Homework, error) {
-	rows, err := r.pool.Query(context.Background(), `
+	rows, err := r.pool.Query(ctx, `
 		SELECT id, class_id, teacher_id, title, description, deadline, created_at, updated_at
 		FROM homeworks
 		WHERE class_id = $1
@@ -645,7 +645,7 @@ func (r *postgresRepository) GradeSubmission(ctx context.Context, submissionID, 
 
 func (r *postgresRepository) GetHomeworkStats(ctx context.Context, classID, homeworkID int64) (model.HomeworkStats, error) {
 	var stats model.HomeworkStats
-	err := r.pool.QueryRow(context.Background(), `
+	err := r.pool.QueryRow(ctx, `
 		SELECT
 			$2::bigint AS homework_id,
 			(SELECT count(*) FROM class_members WHERE class_id = $1) AS total_students,

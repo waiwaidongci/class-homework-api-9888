@@ -78,5 +78,5 @@ type HomeworkStats struct {
 }
 
 func IsContextActive(ctx context.Context) bool {
-	return ctx != nil
+	return ctx != nil && ctx.Err() == nil
 }
