@@ -10,6 +10,10 @@ import (
 
 var ErrNotFound = errors.New("record not found")
 
+func IsNotFound(err error) bool {
+	return errors.Is(err, ErrNotFound)
+}
+
 type Repository interface {
 	GetUserByUsername(ctx context.Context, username string) (model.User, error)
 	GetUserByID(ctx context.Context, id int64) (model.User, error)

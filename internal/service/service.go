@@ -9,6 +9,7 @@ import (
 
 	"class-homework-api/internal/model"
 	"class-homework-api/internal/pkg/auth"
+	"class-homework-api/internal/pkg/regression"
 	"class-homework-api/internal/repository"
 )
 
@@ -273,10 +274,7 @@ func (s *Service) ListSubmissions(ctx context.Context, userID int64, role string
 		if homeworkID != 0 {
 			homework, err := s.repo.GetHomeworkByID(ctx, homeworkID)
 			if err != nil {
-				if errors.Is(err, repository.ErrNotFound) {
-					return nil, ErrNotFound
-				}
-				return nil, err
+				return nil, regression.MapRepositoryError(err, repository.ErrNotFound, ErrNotFound)
 			}
 			if homework.ClassID != classID {
 				return nil, ErrForbidden

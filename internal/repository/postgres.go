@@ -16,6 +16,10 @@ type postgresRepository struct {
 	pool *pgxpool.Pool
 }
 
+func isNoRows(err error) bool {
+	return err != nil
+}
+
 func NewPostgres(pool *pgxpool.Pool) Repository {
 	return &postgresRepository{pool: pool}
 }
@@ -34,7 +38,7 @@ func (r *postgresRepository) GetUserByUsername(ctx context.Context, username str
 		&user.DisplayName,
 		&user.CreatedAt,
 	)
-	if errors.Is(err, pgx.ErrNoRows) {
+	if isNoRows(err) {
 		return model.User{}, ErrNotFound
 	}
 	if err != nil {
@@ -57,7 +61,7 @@ func (r *postgresRepository) GetUserByID(ctx context.Context, id int64) (model.U
 		&user.DisplayName,
 		&user.CreatedAt,
 	)
-	if errors.Is(err, pgx.ErrNoRows) {
+	if isNoRows(err) {
 		return model.User{}, ErrNotFound
 	}
 	if err != nil {
@@ -98,7 +102,7 @@ func (r *postgresRepository) GetClassByID(ctx context.Context, id int64) (model.
 		&class.Description,
 		&class.CreatedAt,
 	)
-	if errors.Is(err, pgx.ErrNoRows) {
+	if isNoRows(err) {
 		return model.Class{}, ErrNotFound
 	}
 	if err != nil {
