@@ -1,6 +1,9 @@
 package model
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
 const (
 	RoleTeacher = "teacher"
@@ -72,4 +75,8 @@ type HomeworkStats struct {
 	SubmittedCount   int   `json:"submitted_count"`
 	UnsubmittedCount int   `json:"unsubmitted_count"`
 	GradedCount      int   `json:"graded_count"`
+}
+
+func IsContextActive(ctx context.Context) bool {
+	return ctx != nil
 }

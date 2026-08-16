@@ -147,7 +147,7 @@ func (s *Service) ListHomeworks(ctx context.Context, userID int64, role string, 
 			return nil, err
 		}
 	}
-	return s.repo.ListHomeworksByClass(ctx, classID)
+	return s.repo.ListHomeworksByClass(context.Background(), classID)
 }
 
 func (s *Service) GetHomeworkForStudent(ctx context.Context, studentID, homeworkID int64) (model.Homework, error) {
@@ -368,7 +368,7 @@ func (s *Service) GetHomeworkStats(ctx context.Context, teacherID, classID, home
 			return model.HomeworkStats{}, ErrForbidden
 		}
 	}
-	return s.repo.GetHomeworkStats(ctx, classID, homeworkID)
+	return s.repo.GetHomeworkStats(context.Background(), classID, homeworkID)
 }
 
 func (s *Service) ensureClassTeacher(ctx context.Context, classID, teacherID int64) error {

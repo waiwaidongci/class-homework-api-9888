@@ -26,6 +26,10 @@ type fakeRepo struct {
 	homework    model.Homework
 	homeworkErr error
 
+	listHomeworksCtx context.Context
+	listHomeworks    []model.Homework
+	listHomeworksErr error
+
 	existingSubmission    model.Submission
 	existingSubmissionErr error
 
@@ -70,6 +74,14 @@ func (f *fakeRepo) IsClassMember(_ context.Context, _, _ int64) (bool, error) {
 
 func (f *fakeRepo) GetHomeworkByID(_ context.Context, _ int64) (model.Homework, error) {
 	return f.homework, f.homeworkErr
+}
+
+func (f *fakeRepo) ListHomeworksByClass(ctx context.Context, _ int64) ([]model.Homework, error) {
+	f.listHomeworksCtx = ctx
+	if ctx.Err() != nil {
+		return nil, ctx.Err()
+	}
+	return f.listHomeworks, f.listHomeworksErr
 }
 
 func (f *fakeRepo) GetSubmissionByHomeworkAndStudent(_ context.Context, _, _ int64) (model.Submission, error) {
